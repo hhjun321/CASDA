@@ -959,6 +959,7 @@ def run_single_experiment(
             device=device,
             resume=resume,
             yolo_dir=yolo_dir,
+            seed=config['experiment'].get('seed', 42),
         )
 
         test_metrics = trainer.train()
@@ -1386,6 +1387,7 @@ Examples:
 
     # Setup
     seed = args.seed or config['experiment'].get('seed', 42)
+    config['experiment']['seed'] = seed  # propagate to UltralyticsTrainer (it re-seeds internally)
     torch.manual_seed(seed)
     np.random.seed(seed)
     if torch.cuda.is_available():

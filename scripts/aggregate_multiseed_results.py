@@ -111,7 +111,7 @@ def aggregate(results_dirs: List[Path]) -> Dict:
             agg[metric] = {
                 "values": list(arr),
                 "mean":   float(np.mean(arr)),
-                "std":    float(np.std(arr, ddof=0)),
+                "std":    float(np.std(arr, ddof=1)) if len(arr) > 1 else 0.0,  # sample std (n-1)
                 "n":      len(arr),
             }
         aggregated[f"{model}|{group}"] = {"model": model, "group": group, "metrics": agg}

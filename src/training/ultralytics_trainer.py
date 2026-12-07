@@ -49,6 +49,7 @@ class UltralyticsTrainer:
         device: str = 'cuda',
         resume: bool = False,
         yolo_dir: Optional[str] = None,
+        seed: int = 42,
     ):
         """
         Args:
@@ -75,6 +76,7 @@ class UltralyticsTrainer:
         self.device = device
         self.resume = resume
         self.yolo_dir = yolo_dir
+        self.seed = seed
 
         # Training config
         train_cfg = model_config.get('training', {})
@@ -370,6 +372,8 @@ class UltralyticsTrainer:
             device=self.device,
             optimizer=optimizer,
             lr0=self.lr,
+            seed=self.seed,  # ultralytics ignores torch.manual_seed and re-seeds with this (default 0)
+            deterministic=True,
             lrf=0.01,  # final LR factor (cosine decay to lr0 * 0.01)
             weight_decay=self.weight_decay,
             warmup_epochs=self.warmup_epochs,
